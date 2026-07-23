@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { Database } from 'better-sqlite3';
 import { z } from 'zod';
+import { AnalyticsService } from '../ops/analytics';
 import type { HandoffService } from '../ops/handoff';
 import { isAuthorized } from './auth';
 import { BindCredentialsSchema, BindingRepository, ChannelParamSchema } from './bindings';
@@ -83,6 +84,17 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs }: ApiOptions
     const removed = bindings.unbind(id, parsedChannel.data);
     return removed ? reply.code(204).send() : reply.code(404).send({ error: 'binding not found' });
   });
+
+  const analytics = new AnalyticsService(db);
+  app.get('/api/analytics/:botId/summary', async (req) =>
+    analytics.summary((req.params as { botId: string }).botId),
+  );
+  app.get('/api/analytics/:botId/dropoff', async (req) =>
+    analytics.dropoff((req.params as { botId: string }).botId),
+  );
+  app.get('/api/analytics/:botId/unmatched', async (req) =>
+    analytics.unmatched((req.params as { botId: string }).botId),
+  );
 
   if (handoffs) {
     app.get('/api/handoffs', async () => handoffs.listOpen());

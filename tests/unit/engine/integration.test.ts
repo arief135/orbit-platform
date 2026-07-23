@@ -35,7 +35,9 @@ class StubClient implements IntegrationClient {
 const makeHandler = (client: IntegrationClient) => {
   const flows = new FlowRegistry();
   flows.publish(BOT, flowJson());
-  return new FlowHandler(flows, new SessionStore(openDatabase(':memory:'), { ttlSeconds: 300 }), client);
+  return new FlowHandler(flows, new SessionStore(openDatabase(':memory:'), { ttlSeconds: 300 }), {
+    integrations: client,
+  });
 };
 
 const text = (out: { payload: unknown }) => (out.payload as { text: string }).text;

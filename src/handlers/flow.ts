@@ -5,6 +5,20 @@ import type { IntegrationClient } from '../integrations/client';
 import type { SessionKey, SessionStore } from '../sessions/store';
 import type { BotHandler } from './types';
 
+/** Observability hooks for flow execution (feeds analytics, R-33/R-34). */
+export interface FlowTelemetry {
+  nodeEntered(key: SessionKey, node: string): void;
+  flowEnded(key: SessionKey): void;
+  unmatched(key: SessionKey, node: string, input: string): void;
+}
+
+export interface FlowHandlerOptions {
+  integrations?: IntegrationClient;
+  /** Called when the flow reaches a handoff node (R-30). */
+  onEscalate?: (key: SessionKey) => void;
+  telemetry?: FlowTelemetry;
+}
+
 /**
  * Flow bot type: runs the bot's published flow definition against the
  * caller's session. Prompts render as `button` messages; channels without
@@ -14,9 +28,7 @@ export class FlowHandler implements BotHandler {
   constructor(
     private flows: FlowRegistry,
     private sessions: SessionStore,
-    private integrations?: IntegrationClient,
-    /** Called when the flow reaches a handoff node (R-30). */
-    private onEscalate?: (key: SessionKey) => void,
+    private opts: FlowHandlerOptions = {},
   ) {}
 
   async handle(inbound: NormalizedInbound): Promise<NormalizedOutbound> {
@@ -33,11 +45,20 @@ export class FlowHandler implements BotHandler {
           ? { button_id: inbound.payload.button_id }
           : {};
 
-    const result = await step(flow, state, input, { integrations: this.integrations });
+    const result = await step(flow, state, input, { integrations: this.opts.integrations });
 
     if (result.state) this.sessions.set(key, { ...result.state });
     else this.sessions.delete(key);
-    if (result.handoff) this.onEscalate?.(key);
+    if (result.handoff) this.opts.onEscalate?.(key);
+
+    const telemetry = this.opts.telemetry;
+    if (telemetry) {
+      if (result.unmatched && state) {
+        telemetry.unmatched(key, state.node, input.text ?? input.button_id ?? inbound.type);
+      }
+      if (result.state) telemetry.nodeEntered(key, result.state.node);
+      else telemetry.flowEnded(key);
+    }
 
     const text = result.messages.join('\n\n');
     return parseOutbound({

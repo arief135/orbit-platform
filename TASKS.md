@@ -123,7 +123,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* a conversation escalates, an agent replies through the original
   channel, and control returns to the bot.
 
-- [ ] **M-5.2 — Analytics** · R-33, R-34
+- [x] **M-5.2 — Analytics** · R-33, R-34
   *Done when:* a dashboard reflects seeded test traffic, including drop-off
   points and unmatched inputs.
 

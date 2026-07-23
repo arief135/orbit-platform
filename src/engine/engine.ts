@@ -23,6 +23,8 @@ export interface FlowStepResult {
   state: FlowState | null;
   /** Set when the flow reached a handoff node: escalate to a human (R-30). */
   handoff?: boolean;
+  /** Set when the user's input matched no option and the prompt repeated (R-34). */
+  unmatched?: boolean;
 }
 
 export interface EngineDeps {
@@ -129,6 +131,7 @@ export async function step(
       messages: [template(node.invalid_message ?? node.text, data)],
       options: node.options.map(({ id, label }) => ({ id, label })),
       state,
+      unmatched: true,
     };
   }
   return advance(flow, selected.next, [], data, deps);
