@@ -80,7 +80,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 ## Phase 3 — True multi-channel
 *Goal: prove the agnostic promise — second platform, zero bot-logic changes.*
 
-- [ ] **M-3.1 — Formalize adapter interface** · R-07, R-11
+- [x] **M-3.1 — Formalize adapter interface** · R-07, R-11
   Extract the contract from M-0.3.
   *Done when:* Telegram adapter is refactored behind it and dependency
   direction is enforced by test or lint rule.

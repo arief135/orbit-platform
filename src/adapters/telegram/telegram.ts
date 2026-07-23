@@ -3,6 +3,7 @@ import {
   type NormalizedInbound,
   type NormalizedOutbound,
 } from '../../contracts/messages';
+import type { AdapterCapabilities, ChannelAdapter } from '../adapter';
 
 /**
  * Telegram channel adapter. Depends only on /contracts (CLAUDE.md §6).
@@ -47,6 +48,25 @@ export interface TelegramSend {
 }
 
 const fileRef = (fileId: string) => `telegram:file:${fileId}`;
+
+export class TelegramAdapter implements ChannelAdapter<TelegramUpdate, TelegramSend> {
+  readonly channel = 'telegram' as const;
+  readonly capabilities: AdapterCapabilities = {
+    text: true,
+    image: true,
+    button: true,
+    location: true,
+    file: true,
+  };
+
+  toNormalized(update: TelegramUpdate, botId: string): NormalizedInbound {
+    return toNormalized(update, botId);
+  }
+
+  toPlatform(outbound: NormalizedOutbound): TelegramSend {
+    return toPlatform(outbound);
+  }
+}
 
 export function toNormalized(update: TelegramUpdate, botId: string): NormalizedInbound {
   const common = (from: TelegramUser, dateSeconds: number) => ({
