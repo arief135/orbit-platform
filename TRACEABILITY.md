@@ -97,7 +97,7 @@ up later.
 |------|---------------------|--------|-----------|--------|
 | R-44 | Dashboard bot CRUD (UI5) | M-7.1 | tests/ui/dashboard.test.ts | PASSING |
 | R-45 | Dashboard channel bindings, masked | M-7.1 | tests/ui/dashboard.test.ts | PASSING |
-| R-46 | Flow editor with validation + versions | M-7.2 | | TODO |
+| R-46 | Flow editor with validation + versions | M-7.2 | tests/ui/flow-editor.test.ts | PASSING |
 | R-47 | Sandbox usable from dashboard | M-7.3 | | TODO |
 | R-48 | Analytics dashboards | M-7.3 | | TODO |
 | R-49 | Handoff inbox in dashboard | M-7.3 | | TODO |
@@ -122,9 +122,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 55 |
-| PASSING | 46 |
+| PASSING | 47 |
 | IN PROGRESS | 0 |
-| TODO | 9 |
+| TODO | 8 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

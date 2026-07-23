@@ -165,7 +165,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Note:* UI tests run via Playwright + headless Chromium (equivalent automated
   UI coverage; more reliable headless than wdi5/OPA5).
 
-- [ ] **M-7.2 — Flow editor** · R-46
+- [x] **M-7.2 — Flow editor** · R-46
   *Done when:* an invalid flow shows the specific R-25 error inline and cannot
   be published; draft/publish/rollback drive the R-36–R-38 backend in a UI test.
 
