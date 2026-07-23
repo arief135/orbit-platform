@@ -2,7 +2,7 @@ import { parseOutbound, type NormalizedInbound, type NormalizedOutbound } from '
 import type { FlowRegistry } from '../engine/definition';
 import { step, type FlowState, type FlowStepInput } from '../engine/engine';
 import type { IntegrationClient } from '../integrations/client';
-import type { SessionStore } from '../sessions/store';
+import type { SessionKey, SessionStore } from '../sessions/store';
 import type { BotHandler } from './types';
 
 /**
@@ -15,6 +15,8 @@ export class FlowHandler implements BotHandler {
     private flows: FlowRegistry,
     private sessions: SessionStore,
     private integrations?: IntegrationClient,
+    /** Called when the flow reaches a handoff node (R-30). */
+    private onEscalate?: (key: SessionKey) => void,
   ) {}
 
   async handle(inbound: NormalizedInbound): Promise<NormalizedOutbound> {
@@ -35,6 +37,7 @@ export class FlowHandler implements BotHandler {
 
     if (result.state) this.sessions.set(key, { ...result.state });
     else this.sessions.delete(key);
+    if (result.handoff) this.onEscalate?.(key);
 
     const text = result.messages.join('\n\n');
     return parseOutbound({

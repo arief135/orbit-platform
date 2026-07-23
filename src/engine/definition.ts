@@ -61,11 +61,17 @@ const IntegrationNodeSchema = z
   })
   .strict();
 
+/** Escalates the conversation to a human agent (R-30); terminal for the bot. */
+const HandoffNodeSchema = z
+  .object({ type: z.literal('handoff'), text: z.string().min(1).optional() })
+  .strict();
+
 const NodeSchema = z.discriminatedUnion('type', [
   PromptNodeSchema,
   MessageNodeSchema,
   EndNodeSchema,
   IntegrationNodeSchema,
+  HandoffNodeSchema,
 ]);
 export type FlowNode = z.infer<typeof NodeSchema>;
 

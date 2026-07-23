@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { Database } from 'better-sqlite3';
 import { z } from 'zod';
+import type { HandoffService } from '../ops/handoff';
 import { isAuthorized } from './auth';
 import { BindCredentialsSchema, BindingRepository, ChannelParamSchema } from './bindings';
 import { BotRepository, CreateBotSchema, UpdateBotSchema } from './bots';
@@ -11,9 +12,11 @@ export interface ApiOptions {
   apiKeys: readonly string[];
   /** Secret for credential encryption at rest, from env/secret store (R-20). */
   credentialSecret: string;
+  /** Enables the /api/handoffs inbox routes (R-30–R-32). */
+  handoffs?: HandoffService;
 }
 
-export function buildApp({ db, apiKeys, credentialSecret }: ApiOptions): FastifyInstance {
+export function buildApp({ db, apiKeys, credentialSecret, handoffs }: ApiOptions): FastifyInstance {
   const app = Fastify();
   const bots = new BotRepository(db);
   const bindings = new BindingRepository(db, credentialSecret);
@@ -80,6 +83,38 @@ export function buildApp({ db, apiKeys, credentialSecret }: ApiOptions): Fastify
     const removed = bindings.unbind(id, parsedChannel.data);
     return removed ? reply.code(204).send() : reply.code(404).send({ error: 'binding not found' });
   });
+
+  if (handoffs) {
+    app.get('/api/handoffs', async () => handoffs.listOpen());
+
+    app.get('/api/handoffs/:id', async (req, reply) => {
+      const { id } = req.params as { id: string };
+      const handoff = handoffs.get(id);
+      if (!handoff) return reply.code(404).send({ error: 'handoff not found' });
+      return { ...handoff, transcript: handoffs.transcript(id) };
+    });
+
+    app.post('/api/handoffs/:id/reply', async (req, reply) => {
+      const { id } = req.params as { id: string };
+      const body = parseBody(z.object({ text: z.string().min(1) }).strict(), req.body);
+      if (!body) return reply.code(400).send({ error: 'reply requires text' });
+      try {
+        return await handoffs.reply(id, body.text);
+      } catch {
+        return reply.code(404).send({ error: 'no open handoff' });
+      }
+    });
+
+    app.post('/api/handoffs/:id/return', async (req, reply) => {
+      const { id } = req.params as { id: string };
+      try {
+        handoffs.returnToBot(id);
+        return reply.code(204).send();
+      } catch {
+        return reply.code(404).send({ error: 'no open handoff' });
+      }
+    });
+  }
 
   return app;
 }

@@ -21,6 +21,8 @@ export interface FlowStepResult {
   options?: Array<{ id: string; label: string }>;
   /** Session state to persist, or null when the flow ended (session cleared). */
   state: FlowState | null;
+  /** Set when the flow reached a handoff node: escalate to a human (R-30). */
+  handoff?: boolean;
 }
 
 export interface EngineDeps {
@@ -71,6 +73,9 @@ async function advance(
     case 'end':
       if (node.text) messages.push(template(node.text, data));
       return { messages, state: null };
+    case 'handoff':
+      if (node.text) messages.push(template(node.text, data));
+      return { messages, state: null, handoff: true };
     case 'integration': {
       if (!deps.integrations) {
         return advance(flow, node.on_failure, messages, data, deps);

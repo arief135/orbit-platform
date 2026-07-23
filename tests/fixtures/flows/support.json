@@ -1,0 +1,19 @@
+{
+  "flow_id": "support",
+  "version": 1,
+  "start": "menu",
+  "nodes": {
+    "menu": {
+      "type": "prompt",
+      "text": "Reply 1 for opening hours, 2 to talk to a human.",
+      "options": [
+        { "id": "hours", "label": "Opening hours", "match": ["1", "hours"], "next": "hours" },
+        { "id": "human", "label": "Talk to a human", "match": ["2", "human", "agent"], "next": "escalate" }
+      ],
+      "invalid_message": "Sorry, reply 1 or 2."
+    },
+    "hours": { "type": "message", "text": "We are open 09:00-17:00.", "next": "done" },
+    "escalate": { "type": "handoff", "text": "Connecting you to a human agent. Hang tight!" },
+    "done": { "type": "end" }
+  }
+}

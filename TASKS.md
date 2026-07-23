@@ -119,7 +119,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 ## Phase 5 — Operations
 *Goal: what real deployments demand.*
 
-- [ ] **M-5.1 — Human handoff inbox** · R-30, R-31, R-32
+- [x] **M-5.1 — Human handoff inbox** · R-30, R-31, R-32
   *Done when:* a conversation escalates, an agent replies through the original
   channel, and control returns to the bot.
 
