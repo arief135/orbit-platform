@@ -1,0 +1,108 @@
+# TRACEABILITY.md
+
+The mechanical guarantee that no requirement is forgotten.
+
+**Every row must reach `PASSING` before the project is complete.** A row with no
+test file is an unproven requirement, regardless of what any agent reports.
+
+Status values: `TODO` · `IN PROGRESS` · `PASSING` · `WITHDRAWN`
+
+**Update rule:** the agent that implements a module fills in the Module and Test
+File columns and sets Status in the *same commit* as the code. Never batch this
+up later.
+
+---
+
+## Core messaging contract
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-01 | Normalized inbound schema | M-0.1 | | TODO |
+| R-02 | Normalized outbound schema | M-0.1 | | TODO |
+| R-03 | Schema round-trip, lossless | M-0.1 | | TODO |
+| R-04 | Router dispatch | M-0.4 | | TODO |
+| R-05 | Echo reference handler | M-0.2 | | TODO |
+| R-06 | Idempotent on `message_id` | M-0.4 | | TODO |
+
+## Channel adapters
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-07 | Formal adapter interface | M-3.1 | | TODO |
+| R-08 | Telegram adapter | M-0.3 | | TODO |
+| R-09 | Second adapter, no logic change | M-3.3 | | TODO |
+| R-10 | Adapter conformance suite | M-3.2 | | TODO |
+| R-11 | Adapters depend on contract only | M-3.1 | | TODO |
+| R-12 | Graceful capability degradation | M-3.2 | | TODO |
+
+## Bot registry and management
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-13 | Bot CRUD | M-1.2 | | TODO |
+| R-14 | Unique stable bot ID | M-1.2 | | TODO |
+| R-15 | Management API auth | M-1.3 | | TODO |
+| R-16 | Persistence across restart | M-1.1 | | TODO |
+| R-17 | Bot type: flow \| webhook | M-1.2 | | TODO |
+| R-18 | Channel bindings + credentials | M-3.4 | | TODO |
+| R-19 | One bot, multiple channels | M-3.4 | | TODO |
+| R-20 | Credentials encrypted, never returned | M-3.4 | | TODO |
+
+## Conversation state and flow engine
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-21 | Session state per bot/channel/sender | M-2.1 | | TODO |
+| R-22 | Session expiry, observable | M-2.1 | | TODO |
+| R-23 | Flow engine, multi-turn graph | M-2.3 | | TODO |
+| R-24 | Declarative flow definitions | M-2.2 | | TODO |
+| R-25 | Flow validation on load | M-2.2 | | TODO |
+
+## Extensibility
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-26 | Webhook bot type | M-4.1 | | TODO |
+| R-27 | Signed webhook requests | M-4.1 | | TODO |
+| R-28 | Flow step calls external API | M-4.2 | | TODO |
+| R-29 | Integration failure fallback | M-4.2 | | TODO |
+
+## Operations
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-30 | Escalate to human agent | M-5.1 | | TODO |
+| R-31 | Agent reply via original channel | M-5.1 | | TODO |
+| R-32 | Return control to bot | M-5.1 | | TODO |
+| R-33 | Volume, per-channel, drop-off | M-5.2 | | TODO |
+| R-34 | Unmatched inputs logged | M-5.2 | | TODO |
+| R-35 | In-app conversation sandbox | M-5.3 | | TODO |
+
+## Safety and scale
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-36 | Bot config versioning | M-6.1 | | TODO |
+| R-37 | Draft vs published isolation | M-6.1 | | TODO |
+| R-38 | Rollback to previous version | M-6.1 | | TODO |
+| R-39 | Roles and per-bot permissions | M-6.2 | | TODO |
+| R-40 | Rate limiting per bot/channel | M-6.3 | | TODO |
+| R-41 | Retry with backoff, dead-letter | M-6.3 | | TODO |
+| R-42 | Structured logs, metrics, tracing | M-6.4 | | TODO |
+| R-43 | Graceful degradation under load | M-6.4 | | TODO |
+
+---
+
+## Coverage summary
+
+Update on each commit. This is your at-a-glance progress metric.
+
+| | Count |
+|---|---|
+| Total requirements | 43 |
+| PASSING | 0 |
+| IN PROGRESS | 0 |
+| TODO | 43 |
+| WITHDRAWN | 0 |
+
+**MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.
