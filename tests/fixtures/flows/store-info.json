@@ -1,0 +1,19 @@
+{
+  "flow_id": "store-info",
+  "version": 1,
+  "start": "menu",
+  "nodes": {
+    "menu": {
+      "type": "prompt",
+      "text": "Welcome! Reply 1 for opening hours, 2 for our location.",
+      "options": [
+        { "id": "hours", "label": "Opening hours", "match": ["1", "hours"], "next": "hours" },
+        { "id": "location", "label": "Location", "match": ["2", "location"], "next": "location" }
+      ],
+      "invalid_message": "Sorry, I didn't get that. Reply 1 or 2."
+    },
+    "hours": { "type": "message", "text": "We are open 09:00–17:00, Monday to Saturday.", "next": "done" },
+    "location": { "type": "message", "text": "Find us at Jl. Sudirman No. 1, Jakarta.", "next": "done" },
+    "done": { "type": "end", "text": "Anything else? Just say hi again." }
+  }
+}

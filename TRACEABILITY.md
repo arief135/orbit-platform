@@ -55,8 +55,8 @@ up later.
 | R-21 | Session state per bot/channel/sender | M-2.1 | tests/unit/sessions/store.test.ts | PASSING |
 | R-22 | Session expiry, observable | M-2.1 | tests/unit/sessions/store.test.ts | PASSING |
 | R-23 | Flow engine, multi-turn graph | M-2.3 | | TODO |
-| R-24 | Declarative flow definitions | M-2.2 | | TODO |
-| R-25 | Flow validation on load | M-2.2 | | TODO |
+| R-24 | Declarative flow definitions | M-2.2 | tests/unit/engine/definition.test.ts | PASSING |
+| R-25 | Flow validation on load | M-2.2 | tests/unit/engine/definition.test.ts | PASSING |
 
 ## Extensibility
 
@@ -100,9 +100,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 43 |
-| PASSING | 14 |
+| PASSING | 16 |
 | IN PROGRESS | 0 |
-| TODO | 29 |
+| TODO | 27 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

@@ -63,7 +63,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* a two-step exchange recalls step one at step two, and an expired
   session starts fresh.
 
-- [ ] **M-2.2 — Flow definition format + validator** · R-24, R-25
+- [x] **M-2.2 — Flow definition format + validator** · R-24, R-25
   Declarative JSON/YAML loaded per bot.
   *Done when:* swapping the flow file changes behavior with zero code change;
   an invalid flow is rejected with a specific error.
