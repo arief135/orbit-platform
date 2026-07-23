@@ -86,3 +86,25 @@ Referenced by `TASKS.md` (which task delivers it) and `TRACEABILITY.md`
 | R-41 | Failed outbound sends retry with backoff and are dead-lettered after exhaustion. |
 | R-42 | Structured logs, metrics, and request tracing cover every message round trip. |
 | R-43 | The system degrades gracefully under load test rather than dropping messages silently. |
+
+## User interface (dashboard)
+
+| ID | Requirement |
+|------|-------------|
+| R-44 | A web dashboard (UI5/OpenUI5, TypeScript) lists, creates, edits, and deletes bots via the management API. |
+| R-45 | The dashboard manages channel bindings; credentials are entered write-only and always displayed masked (per R-20). |
+| R-46 | A flow editor creates and edits flow definitions, surfacing R-25 validation errors inline, with draft/publish/rollback per R-36–R-38. |
+| R-47 | The sandbox (R-35) is usable from the dashboard: a full conversation can be walked in-app. |
+| R-48 | Analytics dashboards visualize message volume, per-channel breakdown, drop-offs, and unmatched inputs (R-33, R-34). |
+| R-49 | The human handoff inbox (R-30–R-32) is operable from the dashboard: view, reply, return-to-bot. |
+| R-50 | The dashboard authenticates against the management API and enforces roles/per-bot permissions (R-39) in what it shows and allows. |
+
+## Documentation
+
+| ID | Requirement |
+|------|-------------|
+| R-51 | An API reference documents every management API endpoint: auth, request/response shapes, error codes. |
+| R-52 | A developer guide covers writing a new channel adapter, driven by the conformance suite. |
+| R-53 | A developer guide covers authoring flow definitions, including every node type and validation rules. |
+| R-54 | An end-user guide walks a non-developer through the dashboard: create a bot, bind a channel, publish a flow, test in sandbox. |
+| R-55 | An ops guide covers deployment: env vars, secrets, datastore, rate limits, observability. |

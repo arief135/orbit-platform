@@ -117,7 +117,8 @@ npm run dev
   /unit           mirrors /src
   /conformance    adapter conformance suite — every adapter must pass
   /integration    end-to-end round trips
-/docs
+/web              UI5 dashboard (Phase 7)
+/docs             API reference, developer guides, end-user + ops guides (Phase 7)
 ```
 
 ---

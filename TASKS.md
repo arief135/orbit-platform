@@ -153,6 +153,39 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 
 ---
 
+## Phase 7 — User interface and documentation
+*Goal: the platform becomes usable by non-developers and adoptable by external*
+*developers. Do not pull earlier — the UI needs Phases 4–6 features to exist.*
+
+- [ ] **M-7.1 — Dashboard scaffold + bot management** · R-44, R-45, R-50
+  OpenUI5 TypeScript app under `/web`, talking to the existing Fastify API.
+  *Done when:* bot CRUD and channel binding round-trip through the UI in an
+  automated UI test (wdi5/OPA5); credentials never render unmasked; a
+  restricted user's actions are hidden or blocked.
+
+- [ ] **M-7.2 — Flow editor** · R-46
+  *Done when:* an invalid flow shows the specific R-25 error inline and cannot
+  be published; draft/publish/rollback drive the R-36–R-38 backend in a UI test.
+
+- [ ] **M-7.3 — Sandbox chat + ops screens** · R-47, R-48, R-49
+  *Done when:* a full flow is walked in the in-app sandbox with no real
+  channel; seeded analytics render; a handoff conversation is answered and
+  returned to the bot from the inbox.
+
+- [ ] **M-7.4 — API reference + developer guides** · R-51, R-52, R-53
+  Written in `/docs`.
+  *Done when:* a test asserts every registered API route appears in the
+  reference; the adapter guide's sample adapter passes the conformance suite;
+  the flow guide's sample definitions pass `validateFlow`.
+
+- [ ] **M-7.5 — End-user + ops guides** · R-54, R-55
+  Written in `/docs`.
+  *Done when:* the ops guide's documented env vars match what `src/main.ts`
+  actually reads (checked by test); the end-user guide covers the full
+  create → bind → publish → sandbox path with current steps.
+
+---
+
 ## Discovered work
 
 Anything found mid-task that is out of scope goes here instead of derailing the

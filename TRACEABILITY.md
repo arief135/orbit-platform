@@ -91,6 +91,28 @@ up later.
 | R-42 | Structured logs, metrics, tracing | M-6.4 | | TODO |
 | R-43 | Graceful degradation under load | M-6.4 | | TODO |
 
+## User interface (dashboard)
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-44 | Dashboard bot CRUD (UI5) | M-7.1 | | TODO |
+| R-45 | Dashboard channel bindings, masked | M-7.1 | | TODO |
+| R-46 | Flow editor with validation + versions | M-7.2 | | TODO |
+| R-47 | Sandbox usable from dashboard | M-7.3 | | TODO |
+| R-48 | Analytics dashboards | M-7.3 | | TODO |
+| R-49 | Handoff inbox in dashboard | M-7.3 | | TODO |
+| R-50 | Dashboard auth + permissions | M-7.1 | | TODO |
+
+## Documentation
+
+| ID | Requirement (short) | Module | Test file | Status |
+|------|---------------------|--------|-----------|--------|
+| R-51 | API reference | M-7.4 | | TODO |
+| R-52 | Adapter developer guide | M-7.4 | | TODO |
+| R-53 | Flow authoring guide | M-7.4 | | TODO |
+| R-54 | End-user dashboard guide | M-7.5 | | TODO |
+| R-55 | Ops/deployment guide | M-7.5 | | TODO |
+
 ---
 
 ## Coverage summary
@@ -99,10 +121,10 @@ Update on each commit. This is your at-a-glance progress metric.
 
 | | Count |
 |---|---|
-| Total requirements | 43 |
+| Total requirements | 55 |
 | PASSING | 25 |
 | IN PROGRESS | 0 |
-| TODO | 18 |
+| TODO | 30 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.
