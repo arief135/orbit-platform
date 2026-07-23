@@ -42,7 +42,7 @@ up later.
 | R-13 | Bot CRUD | M-1.2 | | TODO |
 | R-14 | Unique stable bot ID | M-1.2 | | TODO |
 | R-15 | Management API auth | M-1.3 | | TODO |
-| R-16 | Persistence across restart | M-1.1 | | TODO |
+| R-16 | Persistence across restart | M-1.1 | tests/unit/registry/db.test.ts | PASSING |
 | R-17 | Bot type: flow \| webhook | M-1.2 | | TODO |
 | R-18 | Channel bindings + credentials | M-3.4 | | TODO |
 | R-19 | One bot, multiple channels | M-3.4 | | TODO |
@@ -100,9 +100,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 43 |
-| PASSING | 7 |
+| PASSING | 8 |
 | IN PROGRESS | 0 |
-| TODO | 36 |
+| TODO | 35 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

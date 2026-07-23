@@ -40,7 +40,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 ## Phase 1 — Bot registry and management API
 *Goal: bots become first-class objects addressable by unique ID.*
 
-- [ ] **M-1.1 — Persistence layer** · R-16
+- [x] **M-1.1 — Persistence layer** · R-16
   Datastore choice + migrations.
   *Done when:* records survive a restart, proven by test.
 
