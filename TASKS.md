@@ -48,7 +48,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* API tests cover the full lifecycle; ID uniqueness holds under a
   concurrent-creation test.
 
-- [ ] **M-1.3 — Management API auth** · R-15
+- [x] **M-1.3 — Management API auth** · R-15
   *Done when:* unauthenticated and wrong-key requests are rejected in tests.
 
 > **Milestone:** create a bot in the dashboard, message it by ID.

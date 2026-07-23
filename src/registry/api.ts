@@ -1,15 +1,24 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { Database } from 'better-sqlite3';
 import { z } from 'zod';
+import { isAuthorized } from './auth';
 import { BotRepository, CreateBotSchema, UpdateBotSchema } from './bots';
 
 export interface ApiOptions {
   db: Database;
+  /** Valid management API keys. With none configured, every request is rejected (fail closed). */
+  apiKeys: readonly string[];
 }
 
-export function buildApp({ db }: ApiOptions): FastifyInstance {
+export function buildApp({ db, apiKeys }: ApiOptions): FastifyInstance {
   const app = Fastify();
   const bots = new BotRepository(db);
+
+  app.addHook('onRequest', async (req, reply) => {
+    if (!isAuthorized(req.headers.authorization, apiKeys)) {
+      return reply.code(401).send({ error: 'unauthorized' });
+    }
+  });
 
   const parseBody = <T>(schema: z.ZodType<T>, body: unknown): T | undefined => {
     const result = schema.safeParse(body ?? {});
