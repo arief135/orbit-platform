@@ -58,7 +58,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 ## Phase 2 — Conversation state and flow engine
 *Goal: bots stop being stateless echoes.*
 
-- [ ] **M-2.1 — Session store** · R-21, R-22
+- [x] **M-2.1 — Session store** · R-21, R-22
   State keyed by `(bot_id, channel, sender_id)`, with configurable TTL.
   *Done when:* a two-step exchange recalls step one at step two, and an expired
   session starts fresh.
