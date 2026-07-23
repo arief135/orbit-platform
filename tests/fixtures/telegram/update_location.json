@@ -1,0 +1,23 @@
+{
+  "update_id": 726180234,
+  "message": {
+    "message_id": 45,
+    "from": {
+      "id": 5512345678,
+      "is_bot": false,
+      "first_name": "Arief",
+      "username": "ariefp"
+    },
+    "chat": {
+      "id": 5512345678,
+      "first_name": "Arief",
+      "username": "ariefp",
+      "type": "private"
+    },
+    "date": 1753264980,
+    "location": {
+      "latitude": -6.208763,
+      "longitude": 106.845599
+    }
+  }
+}

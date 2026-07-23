@@ -1,0 +1,26 @@
+{
+  "update_id": 726180235,
+  "message": {
+    "message_id": 46,
+    "from": {
+      "id": 5512345678,
+      "is_bot": false,
+      "first_name": "Arief",
+      "username": "ariefp"
+    },
+    "chat": {
+      "id": 5512345678,
+      "first_name": "Arief",
+      "username": "ariefp",
+      "type": "private"
+    },
+    "date": 1753265040,
+    "document": {
+      "file_name": "invoice.pdf",
+      "mime_type": "application/pdf",
+      "file_id": "BQACAgUAAxkBAANKdoc",
+      "file_unique_id": "AgADdoc",
+      "file_size": 48213
+    }
+  }
+}

@@ -21,7 +21,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   The dumbest possible bot: returns what it received.
   *Done when:* unit-tested in isolation, no channel or router involved.
 
-- [ ] **M-0.3 — Telegram adapter (first pass)** · R-08
+- [x] **M-0.3 — Telegram adapter (first pass)** · R-08
   Telegram first: no business verification, free, instant.
   *Done when:* a captured real Telegram payload converts to normalized inbound,
   and a normalized outbound converts to a valid Telegram send payload.

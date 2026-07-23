@@ -1,0 +1,31 @@
+{
+  "update_id": 726180233,
+  "callback_query": {
+    "id": "4382bfdwdsb323b2d9",
+    "from": {
+      "id": 5512345678,
+      "is_bot": false,
+      "first_name": "Arief",
+      "username": "ariefp"
+    },
+    "message": {
+      "message_id": 44,
+      "from": {
+        "id": 7700900123,
+        "is_bot": true,
+        "first_name": "OrbitBot",
+        "username": "orbit_demo_bot"
+      },
+      "chat": {
+        "id": 5512345678,
+        "first_name": "Arief",
+        "username": "ariefp",
+        "type": "private"
+      },
+      "date": 1753264920,
+      "text": "Pick one:"
+    },
+    "chat_instance": "-571234567890123456",
+    "data": "hours"
+  }
+}

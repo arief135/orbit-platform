@@ -1,0 +1,36 @@
+{
+  "update_id": 726180232,
+  "message": {
+    "message_id": 43,
+    "from": {
+      "id": 5512345678,
+      "is_bot": false,
+      "first_name": "Arief",
+      "username": "ariefp"
+    },
+    "chat": {
+      "id": 5512345678,
+      "first_name": "Arief",
+      "username": "ariefp",
+      "type": "private"
+    },
+    "date": 1753264860,
+    "photo": [
+      {
+        "file_id": "AgACAgUAAxkBAAM Small",
+        "file_unique_id": "AQADsmall",
+        "file_size": 1250,
+        "width": 90,
+        "height": 90
+      },
+      {
+        "file_id": "AgACAgUAAxkBAAMBig",
+        "file_unique_id": "AQADbig",
+        "file_size": 125000,
+        "width": 1280,
+        "height": 1280
+      }
+    ],
+    "caption": "look at this"
+  }
+}
