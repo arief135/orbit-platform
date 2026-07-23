@@ -1,6 +1,13 @@
 sap.ui.define(
-  ['orbit/api', 'orbit/pages/bots', 'orbit/pages/detail'],
-  function (ApiClient: any, BotsPage: any, DetailPage: any) {
+  [
+    'orbit/api',
+    'orbit/pages/bots',
+    'orbit/pages/detail',
+    'orbit/pages/sandbox',
+    'orbit/pages/analytics',
+    'orbit/pages/inbox',
+  ],
+  function (ApiClient: any, BotsPage: any, DetailPage: any, SandboxPage: any, AnalyticsPage: any, InboxPage: any) {
     'use strict';
 
     const api = new ApiClient();
@@ -62,6 +69,9 @@ sap.ui.define(
 
     function buildMain(): void {
       app.addPage(BotsPage.create(ctx));
+      app.addPage(SandboxPage.create(ctx));
+      app.addPage(AnalyticsPage.create(ctx));
+      app.addPage(InboxPage.create(ctx));
       app.to('botsPage');
     }
 

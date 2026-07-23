@@ -169,7 +169,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* an invalid flow shows the specific R-25 error inline and cannot
   be published; draft/publish/rollback drive the R-36–R-38 backend in a UI test.
 
-- [ ] **M-7.3 — Sandbox chat + ops screens** · R-47, R-48, R-49
+- [x] **M-7.3 — Sandbox chat + ops screens** · R-47, R-48, R-49
   *Done when:* a full flow is walked in the in-app sandbox with no real
   channel; seeded analytics render; a handoff conversation is answered and
   returned to the bot from the inbox.
