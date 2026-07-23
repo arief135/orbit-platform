@@ -174,7 +174,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   channel; seeded analytics render; a handoff conversation is answered and
   returned to the bot from the inbox.
 
-- [ ] **M-7.4 — API reference + developer guides** · R-51, R-52, R-53
+- [x] **M-7.4 — API reference + developer guides** · R-51, R-52, R-53
   Written in `/docs`.
   *Done when:* a test asserts every registered API route appears in the
   reference; the adapter guide's sample adapter passes the conformance suite;

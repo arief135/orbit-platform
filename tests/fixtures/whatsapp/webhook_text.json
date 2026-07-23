@@ -1,0 +1,27 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "102290129340398",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": { "display_phone_number": "6281111111111", "phone_number_id": "106540352242922" },
+            "contacts": [{ "profile": { "name": "Arief" }, "wa_id": "6281234567890" }],
+            "messages": [
+              {
+                "from": "6281234567890",
+                "id": "wamid.HBgNNjI4MTIzNDU2Nzg5MBUCABIYFjNFQjBEMUIwRjA5",
+                "timestamp": "1753264800",
+                "type": "text",
+                "text": { "body": "hello bot" }
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,8 @@ export interface ApiOptions {
   metrics?: Metrics;
   /** Serves the dashboard (R-44) from this directory at `/`. */
   dashboardDir?: string;
+  /** Invoked for every registered route; the docs coverage test uses this (R-51). */
+  routeCollector?: (method: string, path: string) => void;
 }
 
 export function buildApp({
@@ -40,10 +42,19 @@ export function buildApp({
   sandbox,
   metrics,
   dashboardDir,
+  routeCollector,
 }: ApiOptions): FastifyInstance {
   const app = Fastify();
   const bots = new BotRepository(db);
   const bindings = new BindingRepository(db, credentialSecret);
+
+  if (routeCollector) {
+    app.addHook('onRoute', (route) => {
+      for (const method of Array.isArray(route.method) ? route.method : [route.method]) {
+        if (method !== 'HEAD' && method !== 'OPTIONS') routeCollector(method, route.path);
+      }
+    });
+  }
 
   if (dashboardDir) {
     app.register(fastifyStatic, { root: dashboardDir });

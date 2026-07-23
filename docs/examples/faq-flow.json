@@ -1,0 +1,37 @@
+{
+  "flow_id": "faq",
+  "version": 1,
+  "start": "menu",
+  "nodes": {
+    "menu": {
+      "type": "prompt",
+      "text": "Hi! Reply 1 for pricing, 2 to check your order, 3 for a human.",
+      "options": [
+        { "id": "pricing", "label": "Pricing", "match": ["1", "pricing"], "next": "pricing" },
+        { "id": "order", "label": "Order status", "match": ["2", "order"], "next": "lookup" },
+        { "id": "human", "label": "Talk to a human", "match": ["3", "human"], "next": "escalate" }
+      ],
+      "invalid_message": "Sorry, I didn't get that — reply 1, 2, or 3."
+    },
+    "pricing": { "type": "message", "text": "Plans start at $9/month.", "next": "done" },
+    "lookup": {
+      "type": "integration",
+      "url": "https://api.example.com/orders/latest",
+      "method": "GET",
+      "timeout_ms": 3000,
+      "save_as": "order",
+      "branch": {
+        "field": "status",
+        "cases": { "shipped": "shipped" },
+        "default": "pending"
+      },
+      "on_success": "pending",
+      "on_failure": "lookup_failed"
+    },
+    "shipped": { "type": "message", "text": "Order {{order.id}} shipped via {{order.carrier}}!", "next": "done" },
+    "pending": { "type": "message", "text": "Order {{order.id}} is {{order.status}}.", "next": "done" },
+    "lookup_failed": { "type": "message", "text": "Order lookup is down right now — try again soon.", "next": "done" },
+    "escalate": { "type": "handoff", "text": "Connecting you to a human agent." },
+    "done": { "type": "end", "text": "Anything else? Just say hi." }
+  }
+}

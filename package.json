@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "vitest run",
-    "lint": "eslint src tests web/src",
+    "lint": "eslint src tests web/src docs/examples",
     "typecheck": "tsc --noEmit",
     "dev": "tsx src/main.ts",
     "smoke:telegram": "tsx src/ops/telegram-smoke.ts",
