@@ -62,8 +62,8 @@ up later.
 
 | ID | Requirement (short) | Module | Test file | Status |
 |------|---------------------|--------|-----------|--------|
-| R-26 | Webhook bot type | M-4.1 | | TODO |
-| R-27 | Signed webhook requests | M-4.1 | | TODO |
+| R-26 | Webhook bot type | M-4.1 | tests/unit/handlers/webhook.test.ts | PASSING |
+| R-27 | Signed webhook requests | M-4.1 | tests/unit/handlers/webhook.test.ts | PASSING |
 | R-28 | Flow step calls external API | M-4.2 | | TODO |
 | R-29 | Integration failure fallback | M-4.2 | | TODO |
 
@@ -122,9 +122,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 55 |
-| PASSING | 25 |
+| PASSING | 27 |
 | IN PROGRESS | 0 |
-| TODO | 30 |
+| TODO | 28 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

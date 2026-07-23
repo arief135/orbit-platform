@@ -105,7 +105,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 ## Phase 4 — Extensible bot brains
 *Goal: bots do real work by reaching outside the platform.*
 
-- [ ] **M-4.1 — Webhook bot type** · R-26, R-27
+- [x] **M-4.1 — Webhook bot type** · R-26, R-27
   Forward normalized message to a developer URL, relay the reply, sign requests.
   *Done when:* an external stub service drives a full conversation and signature
   verification is tested.
