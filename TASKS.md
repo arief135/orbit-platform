@@ -127,7 +127,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* a dashboard reflects seeded test traffic, including drop-off
   points and unmatched inputs.
 
-- [ ] **M-5.3 — Testing sandbox** · R-35
+- [x] **M-5.3 — Testing sandbox** · R-35
   *Done when:* a full flow can be walked in-app with no real channel involved.
 
 ---

@@ -76,7 +76,7 @@ up later.
 | R-32 | Return control to bot | M-5.1 | tests/integration/handoff.test.ts | PASSING |
 | R-33 | Volume, per-channel, drop-off | M-5.2 | tests/integration/analytics.test.ts | PASSING |
 | R-34 | Unmatched inputs logged | M-5.2 | tests/integration/analytics.test.ts | PASSING |
-| R-35 | In-app conversation sandbox | M-5.3 | | TODO |
+| R-35 | In-app conversation sandbox | M-5.3 | tests/integration/sandbox.test.ts | PASSING |
 
 ## Safety and scale
 
@@ -122,9 +122,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 55 |
-| PASSING | 34 |
+| PASSING | 35 |
 | IN PROGRESS | 0 |
-| TODO | 21 |
+| TODO | 20 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

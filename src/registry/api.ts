@@ -3,6 +3,7 @@ import type { Database } from 'better-sqlite3';
 import { z } from 'zod';
 import { AnalyticsService } from '../ops/analytics';
 import type { HandoffService } from '../ops/handoff';
+import type { SandboxService } from '../ops/sandbox';
 import { isAuthorized } from './auth';
 import { BindCredentialsSchema, BindingRepository, ChannelParamSchema } from './bindings';
 import { BotRepository, CreateBotSchema, UpdateBotSchema } from './bots';
@@ -15,9 +16,11 @@ export interface ApiOptions {
   credentialSecret: string;
   /** Enables the /api/handoffs inbox routes (R-30–R-32). */
   handoffs?: HandoffService;
+  /** Enables the /api/sandbox routes (R-35). */
+  sandbox?: SandboxService;
 }
 
-export function buildApp({ db, apiKeys, credentialSecret, handoffs }: ApiOptions): FastifyInstance {
+export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: ApiOptions): FastifyInstance {
   const app = Fastify();
   const bots = new BotRepository(db);
   const bindings = new BindingRepository(db, credentialSecret);
@@ -95,6 +98,26 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs }: ApiOptions
   app.get('/api/analytics/:botId/unmatched', async (req) =>
     analytics.unmatched((req.params as { botId: string }).botId),
   );
+
+  if (sandbox) {
+    const SandboxMessageSchema = z
+      .object({
+        sender: z.string().min(1),
+        text: z.string().min(1).optional(),
+        button_id: z.string().min(1).optional(),
+      })
+      .strict()
+      .refine((m) => m.text !== undefined || m.button_id !== undefined, {
+        message: 'text or button_id required',
+      });
+
+    app.post('/api/sandbox/:botId/messages', async (req, reply) => {
+      const body = parseBody(SandboxMessageSchema, req.body);
+      if (!body) return reply.code(400).send({ error: 'sandbox message requires sender and text or button_id' });
+      const outbound = await sandbox.send((req.params as { botId: string }).botId, body);
+      return outbound ?? reply.code(202).send({ note: 'message consumed (duplicate or human-controlled)' });
+    });
+  }
 
   if (handoffs) {
     app.get('/api/handoffs', async () => handoffs.listOpen());
