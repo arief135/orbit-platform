@@ -11,6 +11,13 @@ export default tseslint.config(
     },
   },
   {
+    // The dashboard talks to the untyped UI5 global runtime.
+    files: ['web/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
+  {
     // Adapters depend on /contracts only (CLAUDE.md §6, R-11).
     files: ['src/adapters/**/*.ts'],
     rules: {

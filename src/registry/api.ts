@@ -1,4 +1,5 @@
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
+import fastifyStatic from '@fastify/static';
 import type { Database } from 'better-sqlite3';
 import { z } from 'zod';
 import { AnalyticsService } from '../ops/analytics';
@@ -27,20 +28,39 @@ export interface ApiOptions {
   sandbox?: SandboxService;
   /** Enables GET /api/metrics (R-42). */
   metrics?: Metrics;
+  /** Serves the dashboard (R-44) from this directory at `/`. */
+  dashboardDir?: string;
 }
 
-export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox, metrics }: ApiOptions): FastifyInstance {
+export function buildApp({
+  db,
+  apiKeys,
+  credentialSecret,
+  handoffs,
+  sandbox,
+  metrics,
+  dashboardDir,
+}: ApiOptions): FastifyInstance {
   const app = Fastify();
   const bots = new BotRepository(db);
   const bindings = new BindingRepository(db, credentialSecret);
 
+  if (dashboardDir) {
+    app.register(fastifyStatic, { root: dashboardDir });
+  }
+
   const auth = new AuthService(db, apiKeys);
   app.decorateRequest('principal');
   app.addHook('onRequest', async (req, reply) => {
+    // Only the API is key-guarded; dashboard assets are public and log in in-app.
+    if (!req.url.startsWith('/api/')) return;
     const principal = auth.resolve(req.headers.authorization);
     if (!principal) return reply.code(401).send({ error: 'unauthorized' });
     req.principal = principal;
   });
+
+  /** Who am I: lets the dashboard adapt to the caller's role (R-50). */
+  app.get('/api/me', async (req) => req.principal);
 
   const parseBody = <T>(schema: z.ZodType<T>, body: unknown): T | undefined => {
     const result = schema.safeParse(body ?? {});

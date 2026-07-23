@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noEmit": false,
+    "outDir": "web/dist",
+    "rootDir": "web/src",
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["web/src"]
+}

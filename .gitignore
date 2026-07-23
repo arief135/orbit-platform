@@ -5,3 +5,4 @@ dist/
 *.db-wal
 *.sqlite
 .env
+web/dist/

@@ -157,11 +157,13 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 *Goal: the platform becomes usable by non-developers and adoptable by external*
 *developers. Do not pull earlier — the UI needs Phases 4–6 features to exist.*
 
-- [ ] **M-7.1 — Dashboard scaffold + bot management** · R-44, R-45, R-50
+- [x] **M-7.1 — Dashboard scaffold + bot management** · R-44, R-45, R-50
   OpenUI5 TypeScript app under `/web`, talking to the existing Fastify API.
   *Done when:* bot CRUD and channel binding round-trip through the UI in an
   automated UI test (wdi5/OPA5); credentials never render unmasked; a
   restricted user's actions are hidden or blocked.
+  *Note:* UI tests run via Playwright + headless Chromium (equivalent automated
+  UI coverage; more reliable headless than wdi5/OPA5).
 
 - [ ] **M-7.2 — Flow editor** · R-46
   *Done when:* an invalid flow shows the specific R-25 error inline and cannot
