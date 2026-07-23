@@ -110,8 +110,8 @@ up later.
 | R-51 | API reference | M-7.4 | tests/unit/docs/docs.test.ts | PASSING |
 | R-52 | Adapter developer guide | M-7.4 | tests/conformance/whatsapp-example.conformance.test.ts | PASSING |
 | R-53 | Flow authoring guide | M-7.4 | tests/unit/docs/docs.test.ts | PASSING |
-| R-54 | End-user dashboard guide | M-7.5 | | TODO |
-| R-55 | Ops/deployment guide | M-7.5 | | TODO |
+| R-54 | End-user dashboard guide | M-7.5 | tests/unit/docs/guides.test.ts | PASSING |
+| R-55 | Ops/deployment guide | M-7.5 | tests/unit/docs/guides.test.ts | PASSING |
 
 ---
 
@@ -122,9 +122,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 55 |
-| PASSING | 53 |
+| PASSING | 55 |
 | IN PROGRESS | 0 |
-| TODO | 2 |
+| TODO | 0 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

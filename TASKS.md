@@ -180,7 +180,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   reference; the adapter guide's sample adapter passes the conformance suite;
   the flow guide's sample definitions pass `validateFlow`.
 
-- [ ] **M-7.5 — End-user + ops guides** · R-54, R-55
+- [x] **M-7.5 — End-user + ops guides** · R-54, R-55
   Written in `/docs`.
   *Done when:* the ops guide's documented env vars match what `src/main.ts`
   actually reads (checked by test); the end-user guide covers the full
