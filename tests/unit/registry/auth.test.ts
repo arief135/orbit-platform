@@ -7,7 +7,7 @@ describe('management API auth (R-15)', () => {
   let app: FastifyInstance;
 
   beforeEach(() => {
-    app = buildApp({ db: openDatabase(':memory:'), apiKeys: ['correct-key'] });
+    app = buildApp({ db: openDatabase(':memory:'), apiKeys: ['correct-key'], credentialSecret: 'test-secret' });
   });
   afterEach(() => app.close());
 
@@ -53,7 +53,7 @@ describe('management API auth (R-15)', () => {
   });
 
   it('rejects everything when no keys are configured (fail closed)', async () => {
-    const closed = buildApp({ db: openDatabase(':memory:'), apiKeys: [] });
+    const closed = buildApp({ db: openDatabase(':memory:'), apiKeys: [], credentialSecret: 'test-secret' });
     const res = await closed.inject({
       method: 'GET',
       url: '/api/bots',

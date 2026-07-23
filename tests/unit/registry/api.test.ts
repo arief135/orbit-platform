@@ -11,7 +11,7 @@ describe('bot management API', () => {
   let app: FastifyInstance;
 
   beforeEach(() => {
-    app = buildApp({ db: openDatabase(':memory:'), apiKeys: [API_KEY] });
+    app = buildApp({ db: openDatabase(':memory:'), apiKeys: [API_KEY], credentialSecret: 'test-secret' });
   });
   afterEach(() => app.close());
 

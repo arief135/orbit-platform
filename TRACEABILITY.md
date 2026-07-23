@@ -44,9 +44,9 @@ up later.
 | R-15 | Management API auth | M-1.3 | tests/unit/registry/auth.test.ts | PASSING |
 | R-16 | Persistence across restart | M-1.1 | tests/unit/registry/db.test.ts | PASSING |
 | R-17 | Bot type: flow \| webhook | M-1.2 | tests/unit/registry/api.test.ts | PASSING |
-| R-18 | Channel bindings + credentials | M-3.4 | | TODO |
-| R-19 | One bot, multiple channels | M-3.4 | | TODO |
-| R-20 | Credentials encrypted, never returned | M-3.4 | | TODO |
+| R-18 | Channel bindings + credentials | M-3.4 | tests/integration/channel-bindings.test.ts | PASSING |
+| R-19 | One bot, multiple channels | M-3.4 | tests/integration/channel-bindings.test.ts, tests/integration/flow-multichannel.test.ts | PASSING |
+| R-20 | Credentials encrypted, never returned | M-3.4 | tests/integration/channel-bindings.test.ts | PASSING |
 
 ## Conversation state and flow engine
 
@@ -100,9 +100,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 43 |
-| PASSING | 22 |
+| PASSING | 25 |
 | IN PROGRESS | 0 |
-| TODO | 21 |
+| TODO | 18 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

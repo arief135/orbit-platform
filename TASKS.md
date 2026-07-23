@@ -93,7 +93,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* it passes the conformance suite and the unchanged Phase 2 flow
   bot works on it.
 
-- [ ] **M-3.4 — Channel bindings + credentials** · R-18, R-19, R-20
+- [x] **M-3.4 — Channel bindings + credentials** · R-18, R-19, R-20
   *Done when:* one bot serves two channels simultaneously in a test, and
   credentials are never returned in plaintext by the API.
 
