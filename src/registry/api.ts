@@ -1,12 +1,18 @@
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import type { Database } from 'better-sqlite3';
 import { z } from 'zod';
 import { AnalyticsService } from '../ops/analytics';
 import type { HandoffService } from '../ops/handoff';
 import type { SandboxService } from '../ops/sandbox';
-import { isAuthorized } from './auth';
+import { AuthService, permits, type Principal } from './auth';
 import { BindCredentialsSchema, BindingRepository, ChannelParamSchema } from './bindings';
 import { BotRepository, CreateBotSchema, UpdateBotSchema } from './bots';
+
+declare module 'fastify' {
+  interface FastifyRequest {
+    principal: Principal;
+  }
+}
 
 export interface ApiOptions {
   db: Database;
@@ -25,10 +31,12 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
   const bots = new BotRepository(db);
   const bindings = new BindingRepository(db, credentialSecret);
 
+  const auth = new AuthService(db, apiKeys);
+  app.decorateRequest('principal');
   app.addHook('onRequest', async (req, reply) => {
-    if (!isAuthorized(req.headers.authorization, apiKeys)) {
-      return reply.code(401).send({ error: 'unauthorized' });
-    }
+    const principal = auth.resolve(req.headers.authorization);
+    if (!principal) return reply.code(401).send({ error: 'unauthorized' });
+    req.principal = principal;
   });
 
   const parseBody = <T>(schema: z.ZodType<T>, body: unknown): T | undefined => {
@@ -36,33 +44,66 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
     return result.success ? result.data : undefined;
   };
 
+  /** Route guard (R-39): replies 403 and returns false when not permitted. */
+  const allow = (req: FastifyRequest, reply: FastifyReply, action: 'read' | 'write', botId?: string): boolean => {
+    if (permits(req.principal, action, botId)) return true;
+    reply.code(403).send({ error: 'forbidden' });
+    return false;
+  };
+
+  app.post('/api/keys', async (req, reply) => {
+    if (req.principal.role !== 'admin') return reply.code(403).send({ error: 'forbidden' });
+    const body = parseBody(
+      z
+        .object({
+          key: z.string().min(16),
+          role: z.enum(['admin', 'editor', 'viewer']),
+          bot_ids: z.array(z.string().min(1)).nullable().default(null),
+        })
+        .strict(),
+      req.body,
+    );
+    if (!body) return reply.code(400).send({ error: 'invalid key definition' });
+    return reply.code(201).send(auth.createKey(body.key, body.role, body.bot_ids));
+  });
+
   app.post('/api/bots', async (req, reply) => {
+    if (!allow(req, reply, 'write')) return;
     const input = parseBody(CreateBotSchema, req.body);
     if (!input) return reply.code(400).send({ error: 'invalid bot definition' });
     return reply.code(201).send(bots.create(input));
   });
 
-  app.get('/api/bots', async () => bots.list());
+  app.get('/api/bots', async (req) =>
+    bots.list().filter((bot) => permits(req.principal, 'read', bot.id)),
+  );
 
   app.get('/api/bots/:id', async (req, reply) => {
-    const bot = bots.get((req.params as { id: string }).id);
+    const { id } = req.params as { id: string };
+    if (!allow(req, reply, 'read', id)) return;
+    const bot = bots.get(id);
     return bot ?? reply.code(404).send({ error: 'bot not found' });
   });
 
   app.patch('/api/bots/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    if (!allow(req, reply, 'write', id)) return;
     const input = parseBody(UpdateBotSchema, req.body);
     if (!input) return reply.code(400).send({ error: 'invalid bot update' });
-    const bot = bots.update((req.params as { id: string }).id, input);
+    const bot = bots.update(id, input);
     return bot ?? reply.code(404).send({ error: 'bot not found' });
   });
 
   app.delete('/api/bots/:id', async (req, reply) => {
-    const deleted = bots.delete((req.params as { id: string }).id);
+    const { id } = req.params as { id: string };
+    if (!allow(req, reply, 'write', id)) return;
+    const deleted = bots.delete(id);
     return deleted ? reply.code(204).send() : reply.code(404).send({ error: 'bot not found' });
   });
 
   app.post('/api/bots/:id/publish', async (req, reply) => {
     const { id } = req.params as { id: string };
+    if (!allow(req, reply, 'write', id)) return;
     if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
     try {
       return bots.publish(id);
@@ -73,6 +114,7 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
 
   app.post('/api/bots/:id/rollback', async (req, reply) => {
     const { id } = req.params as { id: string };
+    if (!allow(req, reply, 'write', id)) return;
     if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
     const body = parseBody(z.object({ version: z.number().int().positive().optional() }).strict(), req.body);
     if (!body) return reply.code(400).send({ error: 'invalid rollback request' });
@@ -85,12 +127,14 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
 
   app.get('/api/bots/:id/versions', async (req, reply) => {
     const { id } = req.params as { id: string };
+    if (!allow(req, reply, 'read', id)) return;
     if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
     return bots.versions(id);
   });
 
   app.put('/api/bots/:id/channels/:channel', async (req, reply) => {
     const { id, channel } = req.params as { id: string; channel: string };
+    if (!allow(req, reply, 'write', id)) return;
     if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
     const parsedChannel = ChannelParamSchema.safeParse(channel);
     if (!parsedChannel.success) return reply.code(400).send({ error: 'unknown channel' });
@@ -104,12 +148,14 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
 
   app.get('/api/bots/:id/channels', async (req, reply) => {
     const { id } = req.params as { id: string };
+    if (!allow(req, reply, 'read', id)) return;
     if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
     return bindings.list(id);
   });
 
   app.delete('/api/bots/:id/channels/:channel', async (req, reply) => {
     const { id, channel } = req.params as { id: string; channel: string };
+    if (!allow(req, reply, 'write', id)) return;
     const parsedChannel = ChannelParamSchema.safeParse(channel);
     if (!parsedChannel.success) return reply.code(400).send({ error: 'unknown channel' });
     const removed = bindings.unbind(id, parsedChannel.data);
@@ -117,15 +163,17 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
   });
 
   const analytics = new AnalyticsService(db);
-  app.get('/api/analytics/:botId/summary', async (req) =>
-    analytics.summary((req.params as { botId: string }).botId),
-  );
-  app.get('/api/analytics/:botId/dropoff', async (req) =>
-    analytics.dropoff((req.params as { botId: string }).botId),
-  );
-  app.get('/api/analytics/:botId/unmatched', async (req) =>
-    analytics.unmatched((req.params as { botId: string }).botId),
-  );
+  for (const [path, query] of [
+    ['summary', (botId: string) => analytics.summary(botId)],
+    ['dropoff', (botId: string) => analytics.dropoff(botId)],
+    ['unmatched', (botId: string) => analytics.unmatched(botId)],
+  ] as const) {
+    app.get(`/api/analytics/:botId/${path}`, async (req, reply) => {
+      const { botId } = req.params as { botId: string };
+      if (!allow(req, reply, 'read', botId)) return;
+      return query(botId);
+    });
+  }
 
   if (sandbox) {
     const SandboxMessageSchema = z
@@ -159,6 +207,7 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
 
     app.post('/api/handoffs/:id/reply', async (req, reply) => {
       const { id } = req.params as { id: string };
+      if (!allow(req, reply, 'write', handoffs.get(id)?.bot_id)) return;
       const body = parseBody(z.object({ text: z.string().min(1) }).strict(), req.body);
       if (!body) return reply.code(400).send({ error: 'reply requires text' });
       try {
@@ -170,6 +219,7 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
 
     app.post('/api/handoffs/:id/return', async (req, reply) => {
       const { id } = req.params as { id: string };
+      if (!allow(req, reply, 'write', handoffs.get(id)?.bot_id)) return;
       try {
         handoffs.returnToBot(id);
         return reply.code(204).send();

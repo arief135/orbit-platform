@@ -140,7 +140,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* a published bot keeps serving while its draft is edited, and
   rollback restores the previous version.
 
-- [ ] **M-6.2 — Roles and per-bot permissions** · R-39
+- [x] **M-6.2 — Roles and per-bot permissions** · R-39
   *Done when:* a restricted user is correctly blocked in tests.
 
 - [ ] **M-6.3 — Rate limiting and retries** · R-40, R-41
