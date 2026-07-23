@@ -17,7 +17,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* schemas documented in `CLAUDE.md` §3 and unit tests prove
   round-trip serialization both directions with no loss.
 
-- [ ] **M-0.2 — Echo handler** · R-05
+- [x] **M-0.2 — Echo handler** · R-05
   The dumbest possible bot: returns what it received.
   *Done when:* unit-tested in isolation, no channel or router involved.
 
