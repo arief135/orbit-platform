@@ -43,11 +43,9 @@ describe('human handoff (R-30, R-31, R-32)', () => {
     const flows = new FlowRegistry();
     flows.publish(BOT, JSON.parse(readFileSync(join(__dirname, '../fixtures/flows/support.json'), 'utf8')));
     const handler = new FlowHandler(flows, sessions, { onEscalate: (key) => handoffs.open(key) });
-    router = new Router(
-      new StaticHandlerResolver(new Map([[BOT, handler]])),
-      new InMemoryDedupeStore(),
-      handoffs,
-    );
+    router = new Router(new StaticHandlerResolver(new Map([[BOT, handler]])), new InMemoryDedupeStore(), {
+      interceptor: handoffs,
+    });
     app = buildApp({ db, apiKeys: ['test-key'], credentialSecret: 's', handoffs });
   });
   afterEach(() => app.close());

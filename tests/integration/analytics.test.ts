@@ -38,12 +38,9 @@ describe('analytics (R-33, R-34)', () => {
     const handler = new FlowHandler(flows, new SessionStore(db, { ttlSeconds: 300 }), {
       telemetry: new DbFlowTelemetry(db),
     });
-    router = new Router(
-      new StaticHandlerResolver(new Map([[BOT, handler]])),
-      new InMemoryDedupeStore(),
-      undefined,
-      new TrafficLog(db),
-    );
+    router = new Router(new StaticHandlerResolver(new Map([[BOT, handler]])), new InMemoryDedupeStore(), {
+      traffic: new TrafficLog(db),
+    });
     app = buildApp({ db, apiKeys: ['test-key'], credentialSecret: 's' });
   });
   afterEach(() => app.close());

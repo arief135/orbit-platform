@@ -1,6 +1,7 @@
 import type { NormalizedInbound, NormalizedOutbound } from '../contracts/messages';
 import type { BotHandler } from '../handlers/types';
 import type { DedupeStore } from './dedupe';
+import type { TokenBucketLimiter } from './ratelimit';
 
 export interface HandlerResolver {
   resolve(botId: string): BotHandler | undefined;
@@ -30,25 +31,33 @@ export interface TrafficSink {
  * replayed `message_id` — a redelivered webhook must cause no duplicate
  * side effects (R-06) — or when an interceptor consumed the message.
  */
+export interface RouterOptions {
+  interceptor?: InboundInterceptor;
+  traffic?: TrafficSink;
+  /** Per-bot and per-channel inbound limits; over-limit dispatch throws RateLimitedError (R-40). */
+  limiter?: TokenBucketLimiter;
+}
+
 export class Router {
   constructor(
     private resolver: HandlerResolver,
     private dedupe: DedupeStore,
-    private interceptor?: InboundInterceptor,
-    private traffic?: TrafficSink,
+    private opts: RouterOptions = {},
   ) {}
 
   async dispatch(inbound: NormalizedInbound): Promise<NormalizedOutbound | null> {
+    // Dedupe first: a redelivered webhook must not consume rate-limit tokens.
     if (!this.dedupe.claim(inbound.message_id)) return null;
+    this.opts.limiter?.check(inbound);
     // An interceptor that consumes the message logs it itself (e.g. transcript).
-    if (this.interceptor && (await this.interceptor.intercept(inbound))) return null;
-    this.traffic?.log('in', inbound);
+    if (this.opts.interceptor && (await this.opts.interceptor.intercept(inbound))) return null;
+    this.opts.traffic?.log('in', inbound);
 
     const handler = this.resolver.resolve(inbound.bot_id);
     if (!handler) throw new Error(`No handler registered for bot ${inbound.bot_id}`);
 
     const outbound = await handler.handle(inbound);
-    this.traffic?.log('out', outbound);
+    this.opts.traffic?.log('out', outbound);
     return outbound;
   }
 }

@@ -143,7 +143,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 - [x] **M-6.2 — Roles and per-bot permissions** · R-39
   *Done when:* a restricted user is correctly blocked in tests.
 
-- [ ] **M-6.3 — Rate limiting and retries** · R-40, R-41
+- [x] **M-6.3 — Rate limiting and retries** · R-40, R-41
   *Done when:* limits trip under test; failed sends retry with backoff and
   dead-letter after exhaustion.
 
