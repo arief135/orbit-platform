@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { AnalyticsService } from '../ops/analytics';
 import type { HandoffService } from '../ops/handoff';
 import type { SandboxService } from '../ops/sandbox';
+import type { Metrics } from '../ops/telemetry';
 import { AuthService, permits, type Principal } from './auth';
 import { BindCredentialsSchema, BindingRepository, ChannelParamSchema } from './bindings';
 import { BotRepository, CreateBotSchema, UpdateBotSchema } from './bots';
@@ -24,9 +25,11 @@ export interface ApiOptions {
   handoffs?: HandoffService;
   /** Enables the /api/sandbox routes (R-35). */
   sandbox?: SandboxService;
+  /** Enables GET /api/metrics (R-42). */
+  metrics?: Metrics;
 }
 
-export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: ApiOptions): FastifyInstance {
+export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox, metrics }: ApiOptions): FastifyInstance {
   const app = Fastify();
   const bots = new BotRepository(db);
   const bindings = new BindingRepository(db, credentialSecret);
@@ -173,6 +176,10 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
       if (!allow(req, reply, 'read', botId)) return;
       return query(botId);
     });
+  }
+
+  if (metrics) {
+    app.get('/api/metrics', async () => metrics.snapshot());
   }
 
   if (sandbox) {

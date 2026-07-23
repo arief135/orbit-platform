@@ -147,7 +147,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* limits trip under test; failed sends retry with backoff and
   dead-letter after exhaustion.
 
-- [ ] **M-6.4 — Observability** · R-42, R-43
+- [x] **M-6.4 — Observability** · R-42, R-43
   *Done when:* every round trip is traceable end to end, and a load test shows
   graceful degradation with no silent drops.
 

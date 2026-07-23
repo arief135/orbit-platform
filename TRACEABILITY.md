@@ -88,8 +88,8 @@ up later.
 | R-39 | Roles and per-bot permissions | M-6.2 | tests/unit/registry/permissions.test.ts | PASSING |
 | R-40 | Rate limiting per bot/channel | M-6.3 | tests/unit/ops/ratelimit-retry.test.ts | PASSING |
 | R-41 | Retry with backoff, dead-letter | M-6.3 | tests/unit/ops/ratelimit-retry.test.ts | PASSING |
-| R-42 | Structured logs, metrics, tracing | M-6.4 | | TODO |
-| R-43 | Graceful degradation under load | M-6.4 | | TODO |
+| R-42 | Structured logs, metrics, tracing | M-6.4 | tests/integration/load.test.ts | PASSING |
+| R-43 | Graceful degradation under load | M-6.4 | tests/integration/load.test.ts | PASSING |
 
 ## User interface (dashboard)
 
@@ -122,9 +122,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 55 |
-| PASSING | 41 |
+| PASSING | 43 |
 | IN PROGRESS | 0 |
-| TODO | 14 |
+| TODO | 12 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.
