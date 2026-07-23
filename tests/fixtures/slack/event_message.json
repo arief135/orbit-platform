@@ -1,0 +1,17 @@
+{
+  "token": "XXYYZZ",
+  "team_id": "T061EG9R6",
+  "api_app_id": "A0MDYCDME",
+  "event": {
+    "type": "message",
+    "channel": "D024BE91L",
+    "user": "U2147483697",
+    "text": "hello bot",
+    "ts": "1753264800.000229",
+    "event_ts": "1753264800.000229",
+    "channel_type": "im"
+  },
+  "type": "event_callback",
+  "event_id": "Ev08MFMKH61",
+  "event_time": 1753264800
+}

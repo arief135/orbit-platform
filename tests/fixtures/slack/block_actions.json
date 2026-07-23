@@ -1,0 +1,23 @@
+{
+  "type": "block_actions",
+  "user": {
+    "id": "U2147483697",
+    "username": "arief",
+    "team_id": "T061EG9R6"
+  },
+  "api_app_id": "A0MDYCDME",
+  "token": "XXYYZZ",
+  "trigger_id": "13345224609.738474920.8088930838d88f008e0",
+  "team": { "id": "T061EG9R6", "domain": "orbit-demo" },
+  "channel": { "id": "D024BE91L", "name": "directmessage" },
+  "actions": [
+    {
+      "action_id": "hours",
+      "block_id": "menu-options",
+      "text": { "type": "plain_text", "text": "Opening hours" },
+      "value": "hours",
+      "type": "button",
+      "action_ts": "1753264920.129747"
+    }
+  ]
+}

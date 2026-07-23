@@ -1,0 +1,27 @@
+{
+  "token": "XXYYZZ",
+  "team_id": "T061EG9R6",
+  "api_app_id": "A0MDYCDME",
+  "event": {
+    "type": "message",
+    "subtype": "file_share",
+    "channel": "D024BE91L",
+    "user": "U2147483697",
+    "text": "here is the invoice",
+    "files": [
+      {
+        "id": "F08MFMKH99",
+        "name": "invoice.pdf",
+        "mimetype": "application/pdf",
+        "size": 48213,
+        "url_private": "https://files.slack.com/files-pri/T061EG9R6-F08MFMKH99/invoice.pdf"
+      }
+    ],
+    "ts": "1753264860.000101",
+    "event_ts": "1753264860.000101",
+    "channel_type": "im"
+  },
+  "type": "event_callback",
+  "event_id": "Ev08MFMKH62",
+  "event_time": 1753264860
+}

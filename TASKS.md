@@ -89,7 +89,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* the suite runs against any adapter; Telegram passes; capability
   degradation (buttons → numbered list) is covered.
 
-- [ ] **M-3.3 — Second adapter (WhatsApp or Slack)** · R-09
+- [x] **M-3.3 — Second adapter (Slack)** · R-09
   *Done when:* it passes the conformance suite and the unchanged Phase 2 flow
   bot works on it.
 
