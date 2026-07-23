@@ -26,10 +26,12 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* a captured real Telegram payload converts to normalized inbound,
   and a normalized outbound converts to a valid Telegram send payload.
 
-- [ ] **M-0.4 — Router + idempotency** · R-04, R-06
+- [x] **M-0.4 — Router + idempotency** · R-04, R-06
   Wire adapter → handler → adapter. Dedupe on `message_id`.
   *Done when:* you send a Telegram message from your phone and the echo comes
   back; replaying the same `message_id` produces exactly one reply.
+  *Note:* fixture-driven round trip + replay proven by test; live phone echo
+  deferred to a manual smoke test once a bot token is provided (user decision).
 
 > **Milestone:** live echo bot on a real platform.
 
@@ -156,4 +158,4 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 Anything found mid-task that is out of scope goes here instead of derailing the
 current module. Triage into a numbered module before picking it up.
 
-- _(empty)_
+- Live Telegram smoke test for M-0.4 (long-polling runner + real bot token from user).
