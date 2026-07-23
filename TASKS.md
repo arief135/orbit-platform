@@ -85,7 +85,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* Telegram adapter is refactored behind it and dependency
   direction is enforced by test or lint rule.
 
-- [ ] **M-3.2 — Adapter conformance suite** · R-10, R-12
+- [x] **M-3.2 — Adapter conformance suite** · R-10, R-12
   *Done when:* the suite runs against any adapter; Telegram passes; capability
   degradation (buttons → numbered list) is covered.
 

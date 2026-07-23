@@ -31,9 +31,9 @@ up later.
 | R-07 | Formal adapter interface | M-3.1 | tests/unit/adapters/interface.test.ts | PASSING |
 | R-08 | Telegram adapter | M-0.3 | tests/unit/adapters/telegram.test.ts | PASSING |
 | R-09 | Second adapter, no logic change | M-3.3 | | TODO |
-| R-10 | Adapter conformance suite | M-3.2 | | TODO |
+| R-10 | Adapter conformance suite | M-3.2 | tests/conformance/telegram.conformance.test.ts | PASSING |
 | R-11 | Adapters depend on contract only | M-3.1 | tests/unit/adapters/dependencies.test.ts | PASSING |
-| R-12 | Graceful capability degradation | M-3.2 | | TODO |
+| R-12 | Graceful capability degradation | M-3.2 | tests/conformance/degradation.conformance.test.ts | PASSING |
 
 ## Bot registry and management
 
@@ -100,9 +100,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 43 |
-| PASSING | 19 |
+| PASSING | 21 |
 | IN PROGRESS | 0 |
-| TODO | 24 |
+| TODO | 22 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.
