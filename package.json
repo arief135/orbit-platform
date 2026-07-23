@@ -10,7 +10,8 @@
     "test": "vitest run",
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
-    "dev": "tsx src/main.ts"
+    "dev": "tsx src/main.ts",
+    "smoke:telegram": "tsx src/ops/telegram-smoke.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.0.1",
