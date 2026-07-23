@@ -68,7 +68,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* swapping the flow file changes behavior with zero code change;
   an invalid flow is rejected with a specific error.
 
-- [ ] **M-2.3 — Flow engine** · R-23
+- [x] **M-2.3 — Flow engine** · R-23
   Directed graph of prompts and options.
   *Done when:* a hand-authored flow ("1 for hours, 2 for location") runs
   correctly across multiple turns, including invalid input.
