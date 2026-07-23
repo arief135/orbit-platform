@@ -12,7 +12,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 ## Phase 0 — Walking skeleton
 *Goal: one real message round-trips end to end. Every layer exists, none is smart.*
 
-- [ ] **M-0.1 — Message contract** · R-01, R-02, R-03
+- [x] **M-0.1 — Message contract** · R-01, R-02, R-03
   Define normalized inbound/outbound schemas + validation.
   *Done when:* schemas documented in `CLAUDE.md` §3 and unit tests prove
   round-trip serialization both directions with no loss.

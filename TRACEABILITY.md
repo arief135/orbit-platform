@@ -17,9 +17,9 @@ up later.
 
 | ID | Requirement (short) | Module | Test file | Status |
 |------|---------------------|--------|-----------|--------|
-| R-01 | Normalized inbound schema | M-0.1 | | TODO |
-| R-02 | Normalized outbound schema | M-0.1 | | TODO |
-| R-03 | Schema round-trip, lossless | M-0.1 | | TODO |
+| R-01 | Normalized inbound schema | M-0.1 | tests/unit/contracts/messages.test.ts | PASSING |
+| R-02 | Normalized outbound schema | M-0.1 | tests/unit/contracts/messages.test.ts | PASSING |
+| R-03 | Schema round-trip, lossless | M-0.1 | tests/unit/contracts/messages.test.ts | PASSING |
 | R-04 | Router dispatch | M-0.4 | | TODO |
 | R-05 | Echo reference handler | M-0.2 | | TODO |
 | R-06 | Idempotent on `message_id` | M-0.4 | | TODO |
@@ -100,9 +100,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 43 |
-| PASSING | 0 |
+| PASSING | 3 |
 | IN PROGRESS | 0 |
-| TODO | 43 |
+| TODO | 40 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.
