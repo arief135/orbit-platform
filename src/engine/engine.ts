@@ -1,3 +1,4 @@
+import type { IntegrationClient } from '../integrations/client';
 import type { FlowDefinition, FlowNode } from './definition';
 
 export interface FlowStepInput {
@@ -7,13 +8,23 @@ export interface FlowStepInput {
   button_id?: string;
 }
 
+export interface FlowState {
+  node: string;
+  /** Data saved by integration nodes, available to `{{...}}` templating. */
+  data?: Record<string, unknown>;
+}
+
 export interface FlowStepResult {
   /** Texts to send, in order. */
   messages: string[];
   /** Options to offer when the step ends on a prompt. */
   options?: Array<{ id: string; label: string }>;
   /** Session state to persist, or null when the flow ended (session cleared). */
-  state: { node: string } | null;
+  state: FlowState | null;
+}
+
+export interface EngineDeps {
+  integrations?: IntegrationClient;
 }
 
 const getNode = (flow: FlowDefinition, id: string): FlowNode => {
@@ -22,19 +33,67 @@ const getNode = (flow: FlowDefinition, id: string): FlowNode => {
   return node;
 };
 
-/** Follows message nodes until a prompt or end node, collecting texts. */
-function advance(flow: FlowDefinition, nodeId: string, messages: string[]): FlowStepResult {
+const lookup = (data: Record<string, unknown>, path: string): unknown =>
+  path.split('.').reduce<unknown>((value, key) => {
+    if (value !== null && typeof value === 'object' && key in value) {
+      return (value as Record<string, unknown>)[key];
+    }
+    return undefined;
+  }, data);
+
+/** Interpolates `{{path.to.field}}` from integration data into flow text. */
+const template = (text: string, data: Record<string, unknown>): string =>
+  text.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_match, path: string) => {
+    const value = lookup(data, path);
+    return value === undefined ? '' : String(value);
+  });
+
+/** Follows message/integration nodes until a prompt or end node. */
+async function advance(
+  flow: FlowDefinition,
+  nodeId: string,
+  messages: string[],
+  data: Record<string, unknown>,
+  deps: EngineDeps,
+): Promise<FlowStepResult> {
   const node = getNode(flow, nodeId);
   switch (node.type) {
     case 'message':
-      messages.push(node.text);
-      return advance(flow, node.next, messages);
+      messages.push(template(node.text, data));
+      return advance(flow, node.next, messages, data, deps);
     case 'prompt':
-      messages.push(node.text);
-      return { messages, options: node.options.map(({ id, label }) => ({ id, label })), state: { node: nodeId } };
+      messages.push(template(node.text, data));
+      return {
+        messages,
+        options: node.options.map(({ id, label }) => ({ id, label })),
+        state: { node: nodeId, data },
+      };
     case 'end':
-      if (node.text) messages.push(node.text);
+      if (node.text) messages.push(template(node.text, data));
       return { messages, state: null };
+    case 'integration': {
+      if (!deps.integrations) {
+        return advance(flow, node.on_failure, messages, data, deps);
+      }
+      let result: unknown;
+      try {
+        result = await deps.integrations.call({
+          url: node.url,
+          method: node.method,
+          timeout_ms: node.timeout_ms,
+        });
+      } catch {
+        // Timeout, HTTP error, malformed response: fallback branch (R-29).
+        return advance(flow, node.on_failure, messages, data, deps);
+      }
+      if (node.save_as) data = { ...data, [node.save_as]: result };
+      let target = node.on_success;
+      if (node.branch) {
+        const value = lookup({ result } as Record<string, unknown>, `result.${node.branch.field}`);
+        target = node.branch.cases[String(value)] ?? node.branch.default;
+      }
+      return advance(flow, target, messages, data, deps);
+    }
   }
 }
 
@@ -43,15 +102,17 @@ function advance(flow: FlowDefinition, nodeId: string, messages: string[]): Flow
  * from the top regardless of input. At a prompt, the input selects an option by
  * button id or case-insensitive text match; unmatched input re-prompts.
  */
-export function step(
+export async function step(
   flow: FlowDefinition,
-  state: { node: string } | undefined,
+  state: FlowState | undefined,
   input: FlowStepInput,
-): FlowStepResult {
-  if (!state) return advance(flow, flow.start, []);
+  deps: EngineDeps = {},
+): Promise<FlowStepResult> {
+  if (!state) return advance(flow, flow.start, [], {}, deps);
+  const data = state.data ?? {};
 
   const node = getNode(flow, state.node);
-  if (node.type !== 'prompt') return advance(flow, state.node, []);
+  if (node.type !== 'prompt') return advance(flow, state.node, [], data, deps);
 
   const text = input.text?.trim().toLowerCase();
   const selected = node.options.find(
@@ -60,10 +121,10 @@ export function step(
 
   if (!selected) {
     return {
-      messages: [node.invalid_message ?? node.text],
+      messages: [template(node.invalid_message ?? node.text, data)],
       options: node.options.map(({ id, label }) => ({ id, label })),
       state,
     };
   }
-  return advance(flow, selected.next, []);
+  return advance(flow, selected.next, [], data, deps);
 }

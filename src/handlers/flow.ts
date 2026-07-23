@@ -1,6 +1,7 @@
 import { parseOutbound, type NormalizedInbound, type NormalizedOutbound } from '../contracts/messages';
 import type { FlowRegistry } from '../engine/definition';
-import { step, type FlowStepInput } from '../engine/engine';
+import { step, type FlowState, type FlowStepInput } from '../engine/engine';
+import type { IntegrationClient } from '../integrations/client';
 import type { SessionStore } from '../sessions/store';
 import type { BotHandler } from './types';
 
@@ -13,6 +14,7 @@ export class FlowHandler implements BotHandler {
   constructor(
     private flows: FlowRegistry,
     private sessions: SessionStore,
+    private integrations?: IntegrationClient,
   ) {}
 
   async handle(inbound: NormalizedInbound): Promise<NormalizedOutbound> {
@@ -20,7 +22,7 @@ export class FlowHandler implements BotHandler {
     if (!flow) throw new Error(`No published flow for bot ${inbound.bot_id}`);
 
     const key = { bot_id: inbound.bot_id, channel: inbound.channel, sender_id: inbound.sender_id };
-    const state = this.sessions.get(key) as { node: string } | undefined;
+    const state = this.sessions.get(key) as FlowState | undefined;
 
     const input: FlowStepInput =
       inbound.type === 'text'
@@ -29,9 +31,9 @@ export class FlowHandler implements BotHandler {
           ? { button_id: inbound.payload.button_id }
           : {};
 
-    const result = step(flow, state, input);
+    const result = await step(flow, state, input, { integrations: this.integrations });
 
-    if (result.state) this.sessions.set(key, result.state);
+    if (result.state) this.sessions.set(key, { ...result.state });
     else this.sessions.delete(key);
 
     const text = result.messages.join('\n\n');

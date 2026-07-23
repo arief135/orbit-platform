@@ -110,7 +110,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   *Done when:* an external stub service drives a full conversation and signature
   verification is tested.
 
-- [ ] **M-4.2 — Mid-flow integrations** · R-28, R-29
+- [x] **M-4.2 — Mid-flow integrations** · R-28, R-29
   *Done when:* a flow returns live data from a stubbed external service, and
   timeout/error/malformed responses each route to the fallback branch.
 

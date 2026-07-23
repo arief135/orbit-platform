@@ -1,0 +1,42 @@
+{
+  "flow_id": "order-status",
+  "version": 1,
+  "start": "menu",
+  "nodes": {
+    "menu": {
+      "type": "prompt",
+      "text": "Reply 1 to check your order status.",
+      "options": [
+        { "id": "check", "label": "Check order", "match": ["1", "status"], "next": "fetch" }
+      ],
+      "invalid_message": "Reply 1 to check your order."
+    },
+    "fetch": {
+      "type": "integration",
+      "url": "https://orders.example.com/api/status",
+      "method": "GET",
+      "timeout_ms": 200,
+      "save_as": "order",
+      "branch": {
+        "field": "status",
+        "cases": { "shipped": "shipped", "processing": "processing" },
+        "default": "unknown"
+      },
+      "on_success": "unknown",
+      "on_failure": "unavailable"
+    },
+    "shipped": {
+      "type": "message",
+      "text": "Good news — order {{order.id}} shipped via {{order.carrier}}.",
+      "next": "done"
+    },
+    "processing": { "type": "message", "text": "Order {{order.id}} is still processing.", "next": "done" },
+    "unknown": { "type": "message", "text": "Order status: {{order.status}}.", "next": "done" },
+    "unavailable": {
+      "type": "message",
+      "text": "Sorry, order lookup is unavailable right now. Please try again later.",
+      "next": "done"
+    },
+    "done": { "type": "end" }
+  }
+}

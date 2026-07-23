@@ -4,8 +4,10 @@ import { z } from 'zod';
  * Declarative flow definition (R-24). A flow is a directed graph of nodes:
  *   - prompt: sends text (+ options) and waits for the user's reply
  *   - message: sends text and advances immediately
+ *   - integration: calls an external API and branches on the result (R-28)
  *   - end: terminates the conversation and clears the session
  * Changing a bot's behavior means swapping this JSON — no code change.
+ * `{{path.to.field}}` in any text interpolates data saved by integration nodes.
  */
 
 const OptionSchema = z
@@ -36,7 +38,35 @@ const EndNodeSchema = z
   .object({ type: z.literal('end'), text: z.string().min(1).optional() })
   .strict();
 
-const NodeSchema = z.discriminatedUnion('type', [PromptNodeSchema, MessageNodeSchema, EndNodeSchema]);
+const IntegrationNodeSchema = z
+  .object({
+    type: z.literal('integration'),
+    url: z.string().min(1),
+    method: z.enum(['GET', 'POST']).default('GET'),
+    timeout_ms: z.number().int().positive().optional(),
+    /** Session-state key the response is stored under, for later templating. */
+    save_as: z.string().min(1).optional(),
+    /** Branch on a response field; unlisted values follow `default`. */
+    branch: z
+      .object({
+        field: z.string().min(1),
+        cases: z.record(z.string(), z.string().min(1)),
+        default: z.string().min(1),
+      })
+      .strict()
+      .optional(),
+    on_success: z.string().min(1),
+    /** Fallback branch for timeout / error / malformed response (R-29). */
+    on_failure: z.string().min(1),
+  })
+  .strict();
+
+const NodeSchema = z.discriminatedUnion('type', [
+  PromptNodeSchema,
+  MessageNodeSchema,
+  EndNodeSchema,
+  IntegrationNodeSchema,
+]);
 export type FlowNode = z.infer<typeof NodeSchema>;
 
 export const FlowDefinitionSchema = z
@@ -84,6 +114,25 @@ export function validateFlow(data: unknown): FlowDefinition {
         seen.add(opt.id);
         if (!nodeIds.has(opt.next)) {
           issues.push(`nodes.${id}.options.${opt.id}.next: node "${opt.next}" does not exist`);
+        }
+      }
+    }
+    if (node.type === 'integration') {
+      const targets: Array<[string, string]> = [
+        ['on_success', node.on_success],
+        ['on_failure', node.on_failure],
+        ...(node.branch
+          ? [
+              ['branch.default', node.branch.default] as [string, string],
+              ...Object.entries(node.branch.cases).map(
+                ([value, next]) => [`branch.cases.${value}`, next] as [string, string],
+              ),
+            ]
+          : []),
+      ];
+      for (const [path, target] of targets) {
+        if (!nodeIds.has(target)) {
+          issues.push(`nodes.${id}.${path}: node "${target}" does not exist`);
         }
       }
     }
