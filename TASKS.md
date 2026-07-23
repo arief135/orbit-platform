@@ -44,7 +44,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
   Datastore choice + migrations.
   *Done when:* records survive a restart, proven by test.
 
-- [ ] **M-1.2 — Bot CRUD + unique IDs** · R-13, R-14, R-17
+- [x] **M-1.2 — Bot CRUD + unique IDs** · R-13, R-14, R-17
   *Done when:* API tests cover the full lifecycle; ID uniqueness holds under a
   concurrent-creation test.
 
