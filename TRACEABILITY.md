@@ -82,9 +82,9 @@ up later.
 
 | ID | Requirement (short) | Module | Test file | Status |
 |------|---------------------|--------|-----------|--------|
-| R-36 | Bot config versioning | M-6.1 | | TODO |
-| R-37 | Draft vs published isolation | M-6.1 | | TODO |
-| R-38 | Rollback to previous version | M-6.1 | | TODO |
+| R-36 | Bot config versioning | M-6.1 | tests/integration/versioning.test.ts | PASSING |
+| R-37 | Draft vs published isolation | M-6.1 | tests/integration/versioning.test.ts | PASSING |
+| R-38 | Rollback to previous version | M-6.1 | tests/integration/versioning.test.ts | PASSING |
 | R-39 | Roles and per-bot permissions | M-6.2 | | TODO |
 | R-40 | Rate limiting per bot/channel | M-6.3 | | TODO |
 | R-41 | Retry with backoff, dead-letter | M-6.3 | | TODO |
@@ -122,9 +122,9 @@ Update on each commit. This is your at-a-glance progress metric.
 | | Count |
 |---|---|
 | Total requirements | 55 |
-| PASSING | 35 |
+| PASSING | 38 |
 | IN PROGRESS | 0 |
-| TODO | 20 |
+| TODO | 17 |
 | WITHDRAWN | 0 |
 
 **MVP boundary (end of Phase 3):** R-01 through R-25 — 25 requirements.

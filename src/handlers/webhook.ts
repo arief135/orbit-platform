@@ -4,16 +4,18 @@ import {
   type NormalizedInbound,
   type NormalizedOutbound,
 } from '../contracts/messages';
+import { z } from 'zod';
 import { signPayload } from '../contracts/signature';
 import type { BotHandler } from './types';
 
-export interface WebhookConfig {
-  url: string;
-  secret: string;
-  timeout_ms?: number;
+export const WebhookConfigSchema = z.object({
+  url: z.string().min(1),
+  secret: z.string().min(1),
+  timeout_ms: z.number().int().positive().optional(),
   /** Text sent to the user when the webhook fails. */
-  fallback_text?: string;
-}
+  fallback_text: z.string().min(1).optional(),
+});
+export type WebhookConfig = z.infer<typeof WebhookConfigSchema>;
 
 const DEFAULT_TIMEOUT_MS = 5000;
 const DEFAULT_FALLBACK = 'Sorry, I could not process that right now. Please try again shortly.';

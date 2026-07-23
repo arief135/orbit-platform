@@ -136,7 +136,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done, tests passing
 *Goal: safe to operate with live users. Do not pull earlier — you do not need*
 *versioning until real conversations are running.*
 
-- [ ] **M-6.1 — Versioning + draft/published** · R-36, R-37, R-38
+- [x] **M-6.1 — Versioning + draft/published** · R-36, R-37, R-38
   *Done when:* a published bot keeps serving while its draft is edited, and
   rollback restores the previous version.
 

@@ -61,6 +61,34 @@ export function buildApp({ db, apiKeys, credentialSecret, handoffs, sandbox }: A
     return deleted ? reply.code(204).send() : reply.code(404).send({ error: 'bot not found' });
   });
 
+  app.post('/api/bots/:id/publish', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
+    try {
+      return bots.publish(id);
+    } catch (err) {
+      return reply.code(400).send({ error: `draft failed validation: ${(err as Error).message}` });
+    }
+  });
+
+  app.post('/api/bots/:id/rollback', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
+    const body = parseBody(z.object({ version: z.number().int().positive().optional() }).strict(), req.body);
+    if (!body) return reply.code(400).send({ error: 'invalid rollback request' });
+    try {
+      return { version: bots.rollback(id, body.version) };
+    } catch (err) {
+      return reply.code(400).send({ error: (err as Error).message });
+    }
+  });
+
+  app.get('/api/bots/:id/versions', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });
+    return bots.versions(id);
+  });
+
   app.put('/api/bots/:id/channels/:channel', async (req, reply) => {
     const { id, channel } = req.params as { id: string; channel: string };
     if (!bots.get(id)) return reply.code(404).send({ error: 'bot not found' });

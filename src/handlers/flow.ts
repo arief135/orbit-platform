@@ -1,5 +1,5 @@
 import { parseOutbound, type NormalizedInbound, type NormalizedOutbound } from '../contracts/messages';
-import type { FlowRegistry } from '../engine/definition';
+import type { FlowSource } from '../engine/definition';
 import { step, type FlowState, type FlowStepInput } from '../engine/engine';
 import type { IntegrationClient } from '../integrations/client';
 import type { SessionKey, SessionStore } from '../sessions/store';
@@ -26,7 +26,7 @@ export interface FlowHandlerOptions {
  */
 export class FlowHandler implements BotHandler {
   constructor(
-    private flows: FlowRegistry,
+    private flows: FlowSource,
     private sessions: SessionStore,
     private opts: FlowHandlerOptions = {},
   ) {}

@@ -148,8 +148,13 @@ export function validateFlow(data: unknown): FlowDefinition {
   return flow;
 }
 
+/** Anything that yields the live flow definition for a bot. */
+export interface FlowSource {
+  get(botId: string): FlowDefinition | undefined;
+}
+
 /** Published flows per bot. An invalid definition throws and is never stored (R-25). */
-export class FlowRegistry {
+export class FlowRegistry implements FlowSource {
   private flows = new Map<string, FlowDefinition>();
 
   publish(botId: string, definition: unknown): FlowDefinition {
