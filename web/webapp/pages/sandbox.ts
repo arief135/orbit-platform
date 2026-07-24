@@ -1,8 +1,5 @@
-sap.ui.define([], function () {
-  'use strict';
-
-  /** In-app sandbox chat (R-47): walks a real conversation with no channel. */
-  function create(ctx: any): any {
+/** In-app sandbox chat (R-47): walks a real conversation with no channel. */
+export function create(ctx: any): any {
     const botSelect = new sap.m.Select('sandboxBotSelect', { width: '16rem' });
     const chatLog = new sap.m.List('chatLog', { showNoData: false });
     const input = new sap.m.Input('chatInput', { width: '100%', placeholder: 'Say something…' });
@@ -73,7 +70,4 @@ sap.ui.define([], function () {
     });
     page.addEventDelegate({ onBeforeShow: refreshBots });
     return page;
-  }
-
-  return { create };
-});
+}

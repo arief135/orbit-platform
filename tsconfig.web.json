@@ -1,13 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "lib": ["ES2022", "DOM"],
     "strict": true,
     "noEmit": false,
     "outDir": "web/dist",
-    "rootDir": "web/src",
+    "rootDir": "web/webapp",
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["web/src"]
+  "include": ["web/webapp"]
 }

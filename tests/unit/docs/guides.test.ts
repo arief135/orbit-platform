@@ -43,12 +43,12 @@ describe('user guide matches the shipped dashboard (R-54)', () => {
   it('every UI label the guide names really exists in the dashboard source', () => {
     const userGuide = read('docs/user-guide.md');
     const webSource = [
-      'web/src/index.ts',
-      'web/src/pages/bots.ts',
-      'web/src/pages/detail.ts',
-      'web/src/pages/sandbox.ts',
-      'web/src/pages/analytics.ts',
-      'web/src/pages/inbox.ts',
+      'web/webapp/app.ts',
+      'web/webapp/pages/bots.ts',
+      'web/webapp/pages/detail.ts',
+      'web/webapp/pages/sandbox.ts',
+      'web/webapp/pages/analytics.ts',
+      'web/webapp/pages/inbox.ts',
     ]
       .map(read)
       .join('\n');

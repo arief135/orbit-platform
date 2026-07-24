@@ -8,11 +8,12 @@
   },
   "scripts": {
     "test": "vitest run",
-    "lint": "eslint src tests web/src docs/examples",
+    "lint": "eslint src tests web/webapp docs/examples",
     "typecheck": "tsc --noEmit",
     "dev": "tsx src/main.ts",
     "smoke:telegram": "tsx src/ops/telegram-smoke.ts",
-    "web:build": "tsc -p tsconfig.web.json"
+    "web:build": "tsc -p tsconfig.web.json",
+    "ui5:build": "cd web && ui5 build --config=ui5.yaml --clean-dest --dest ../web/dist"
   },
   "dependencies": {
     "@fastify/static": "^10.1.2",
@@ -34,5 +35,8 @@
   "allowScripts": {
     "better-sqlite3@13.0.1": true,
     "esbuild@0.28.1": true
-  }
+  },
+  "workspaces": [
+    "web"
+  ]
 }

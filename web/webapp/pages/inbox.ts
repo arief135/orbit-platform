@@ -1,8 +1,5 @@
-sap.ui.define([], function () {
-  'use strict';
-
-  /** Human handoff inbox (R-49): view, reply through the original channel, return to bot. */
-  function create(ctx: any): any {
+/** Human handoff inbox (R-49): view, reply through the original channel, return to bot. */
+export function create(ctx: any): any {
     let currentId: string | null = null;
 
     const handoffList = new sap.m.List('handoffList', { headerText: 'Open conversations' });
@@ -78,7 +75,4 @@ sap.ui.define([], function () {
     });
     page.addEventDelegate({ onBeforeShow: refresh });
     return page;
-  }
-
-  return { create };
-});
+}

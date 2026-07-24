@@ -1,8 +1,5 @@
-sap.ui.define([], function () {
-  'use strict';
-
-  /** Bot list: CRUD entry point of the dashboard (R-44). */
-  function create(ctx: any): any {
+/** Bot list: CRUD entry point of the dashboard (R-44). */
+export function create(ctx: any): any {
     const table = new sap.m.Table('botsTable', {
       columns: [
         new sap.m.Column({ header: new sap.m.Text({ text: 'Name' }) }),
@@ -94,7 +91,4 @@ sap.ui.define([], function () {
 
     page.addEventDelegate({ onBeforeShow: refresh });
     return page;
-  }
-
-  return { create };
-});
+}

@@ -1,8 +1,5 @@
-sap.ui.define([], function () {
-  'use strict';
-
-  /** Analytics dashboards (R-48): volume, per-channel, drop-off, unmatched. */
-  function create(ctx: any): any {
+/** Analytics dashboards (R-48): volume, per-channel, drop-off, unmatched. */
+export function create(ctx: any): any {
     const botSelect = new sap.m.Select('analyticsBotSelect', { width: '16rem' });
     const totals = new sap.m.Text('summaryTotals', { text: 'No data loaded.' });
     const channelList = new sap.m.List('channelList', { headerText: 'Per channel' });
@@ -75,7 +72,4 @@ sap.ui.define([], function () {
     });
     page.addEventDelegate({ onBeforeShow: refreshBots });
     return page;
-  }
-
-  return { create };
-});
+}

@@ -1,11 +1,8 @@
-sap.ui.define([], function () {
-  'use strict';
-
-  /**
-   * Bot detail: draft editing, channel bindings (R-45: credentials entered
-   * write-only, listed masked). Write controls hidden for viewers (R-50).
-   */
-  async function create(ctx: any, botId: string): Promise<any> {
+/**
+ * Bot detail: draft editing, channel bindings (R-45: credentials entered
+ * write-only, listed masked). Write controls hidden for viewers (R-50).
+ */
+export async function create(ctx: any, botId: string): Promise<any> {
     const bot = await ctx.api.getBot(botId);
     const error = new sap.m.MessageStrip('detailError', { type: 'Error', visible: false, showIcon: true });
     const showError = (message: string) => {
@@ -207,7 +204,4 @@ sap.ui.define([], function () {
 
     await Promise.all([refreshBindings(), refreshVersions()]);
     return page;
-  }
-
-  return { create };
-});
+}
